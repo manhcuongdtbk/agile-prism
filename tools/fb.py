@@ -16,7 +16,7 @@ with sync_playwright() as p:
         pg.click('#fbBtn');pg.wait_for_timeout(200)
         if not pg.is_visible('#fbD'):k('drawer không mở')
         m=pg.text_content('#fbM')
-        if 'công khai' not in pg.text_content('#fbD'):k('thiếu câu báo góp ý công khai')
+        if 'Chỉ chủ sản phẩm' not in pg.text_content('#fbD'):k('thiếu câu báo ai đọc góp ý')
         for s in ('mục 2.5','commit','mật độ','cảm ứng'):
             if s not in m:k('thiếu "'+s+'" trong thông số: '+m)
         if pg.evaluate("document.activeElement.id")!='fbT':k('không focus ô nhập')

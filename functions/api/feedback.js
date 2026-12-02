@@ -1,11 +1,20 @@
-// Góp ý (#9 bước 1): nhận góp ý từ trang, tạo issue nhãn feedback, inbox trong repo.
+// Góp ý (#9 bước 1): nhận góp ý từ trang, tạo issue trong repo riêng tư agile-prism-inbox để triage (PO 02/12), kèm email người gửi từ Cloudflare Access.
 // Chỉ nhận ở đúng 2 host Development, Staging (Cloudflare Access chặn người ngoài ở đó); host khác (Production, URL bản thử khác) trả 404.
-// Bước 2 mới có Production (lưu riêng tư, Turnstile). Biến môi trường: GH_ISSUES_TOKEN (fine-grained, chỉ quyền Issues của repo này).
-const REPO = 'manhcuongdtbk/agile-prism';
+// Triage xong mới tạo hoặc nối issue việc ở repo công khai. Bước 2 mới có Production (Turnstile). Biến môi trường: GH_ISSUES_TOKEN (fine-grained, chỉ quyền Issues của repo inbox).
+const REPO = 'manhcuongdtbk/agile-prism-inbox';
 const HOSTS = ['dev.agile-prism.pages.dev', 'staging.agile-prism.pages.dev'];
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
 // Chặn @tên, #số, owner/repo#số tự thành mention, link chéo (repo public, token của chủ repo): chèn ký tự rộng 0 sau @ và #
 const safe = s => String(s ?? '').replace(/([@#])/g, '$1​');
+// Ai gửi: hỏi chính Cloudflare Access (nó kiểm phiên đăng nhập trong cookie), không tin header client tự gửi
+async function who(request, origin) {
+  try {
+    const r = await fetch(origin + '/cdn-cgi/access/get-identity', { headers: { Cookie: request.headers.get('Cookie') || '' } });
+    if (!r.ok) return null;
+    const j = await r.json();
+    return j && j.email ? { email: String(j.email), name: String(j.name || '') } : null;
+  } catch { return null; }
+}
 const cell = v => safe(v).replace(/[|\r\n]+/g, ' ').slice(0, 200);
 
 export async function onRequestPost({ request, env }) {
@@ -22,12 +31,14 @@ export async function onRequestPost({ request, env }) {
   if (!text) return json({ error: 'chưa có nội dung' }, 400);
   if (text.length > 4000) return json({ error: 'dài quá 4000 ký tự' }, 400);
   const m = body.meta && typeof body.meta === 'object' ? body.meta : {};
-  const rows = [['Môi trường', m.env], ['Commit', m.commit], ['Mục đang xem', m.muc], ['Đường dẫn', m.hash], ['Màn hình (CSS px)', m.man], ['Mật độ', m.matdo], ['Chiều', m.chieu], ['Cảm ứng', m.camung], ['Trình duyệt', m.trinhduyet], ['Hệ điều hành', m.he]];
+  const rows0 = [['Môi trường', m.env], ['Commit', m.commit], ['Mục đang xem', m.muc], ['Đường dẫn', m.hash], ['Màn hình (CSS px)', m.man], ['Mật độ', m.matdo], ['Chiều', m.chieu], ['Cảm ứng', m.camung], ['Trình duyệt', m.trinhduyet], ['Hệ điều hành', m.he]];
+  const id = await who(request, url.origin);
+  const rows = rows0;
+  const sender = id ? (id.email + (id.name ? ' (' + id.name + ')' : '')).replace(/[|\r\n]+/g, ' ').slice(0, 200) : 'chưa xác định';
   const one = text.replace(/\s+/g, ' ');
   const issue = {
     title: 'Góp ý: ' + safe(one.slice(0, 60)) + (one.length > 60 ? '…' : ''),
-    body: safe(text) + '\n\n| Thông số | Giá trị |\n|---|---|\n' + rows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n') + `\n\n_Gửi từ nút Góp ý (${url.hostname})._`,
-    labels: ['feedback', 'inbox'],
+    body: safe(text) + '\n\n| Thông số | Giá trị |\n|---|---|\n| Người gửi | ' + sender + ' |\n' + rows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n') + `\n\n_Gửi từ nút Góp ý (${url.hostname})._`,
   };
   let r;
   try {
