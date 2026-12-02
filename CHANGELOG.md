@@ -1,5 +1,9 @@
 # Thay đổi
 
+## v0.1.4 (02/12) – ôn theo ECO
+- Mỗi mục có nhãn domain và Task của ACP ECO 2026; Danh mục có lối vào "Ôn theo ECO" với 24 task, bấm task tới mục giải thích (#173).
+- Nội dung là của Agile Prism, không còn chia "trong slide / ngoài slide" (#175).
+
 ## v0.1.3 (28/11) – mở và tải lại trang mượt hơn
 - Tải lại trang: lớp phủ đang tải hiện liền, không khựng, không chạy lại 2 lần (#139).
 - Lớp phủ đang tải luôn đục; trang mở nhanh thì không nháy lên rồi tắt (#139).
