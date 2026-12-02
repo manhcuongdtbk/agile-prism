@@ -10,7 +10,7 @@ Nguồn duy nhất cho Vision, Persona, Product Backlog, kế hoạch Release, D
 |---|---|
 | Release | v0.1, đang ở Production: v0.1.3 (28/11). Lần đăng Production tiếp theo: v0.1.4, gộp #175 với #173 (PO 02/12) |
 | Release Goal | Người đọc thật đầu tiên (P1) dùng được sản phẩm trên Staging (staging.agile-prism.pages.dev) trong giai đoạn ôn cuối trước kỳ thi cuối tháng 12, và gửi được góp ý. Sau đó tới P3 |
-| Hạn | Trong tuần 23 tới 29/11 (chưa đạt phần "gửi được góp ý": #9) |
+| Hạn | Trong tuần 23 tới 29/11 (trễ: chưa đạt phần "gửi được góp ý", #9; v0.1.4 sau Sprint 6, hạn 05/12) |
 | Rủi ro lớn nhất | Nội dung có thể theo kiến thức cũ (ECO cũ, APG 1, PMBOK 6): Epic #145 đối chiếu toàn bộ với ECO 2026, APG 2, PMBOK 8 trước khi đưa P3 |
 | Mạch nội dung | v0.1 chỉ gắn nhãn ECO (#173, D75), không đổi thứ tự trang lúc P1 ôn cuối. v0.2 xoay trục: câu chuyện Shop Áo Gió làm trục, ECO làm nhãn (#174, D74) |
 | Việc còn lại, tiến độ | Milestone v0.1 trên GitHub |
@@ -100,7 +100,7 @@ Các từ sau dùng tiếng Anh khi trao đổi và trong tài liệu, vì tiế
 ### Cách làm việc
 | Tên gọi | Nghĩa | Ví dụ |
 |---|---|---|
-| Sprint | 1 chat: chốt Sprint Goal, làm các issue trong Sprint Backlog (checkbox trong issue Sprint, D31), mỗi lượt góp ý là 1 vòng Review nhỏ, cuối chat Retrospective | Sprint 3 |
+| Sprint | 1 hoặc nhiều chat liên tiếp (D81): chốt Sprint Goal, làm các issue trong Sprint Backlog (checkbox trong issue Sprint, D31), mỗi lượt góp ý là 1 vòng Review nhỏ, cuối chat Retrospective | Sprint 3 |
 | Sprint Goal | 1 câu nói Sprint này phải đạt gì. Việc ngoài Sprint Goal thì tạo issue, để Sprint sau | "P1 đọc trên điện thoại không bối rối" |
 | Daily Scrum | Dòng đầu mỗi câu trả lời một lượt feedback: tiến độ tới Sprint Goal, việc tiếp theo, trở ngại (D33) | "Sprint Goal 5/6 issue; tiếp: #18; trở ngại: chưa có số đo Y700" |
 | Release, Release Goal | Nhiều Sprint gom lại, đưa lên Production; điều Release phải đạt, dùng để quyết làm hay dời việc | Mục 0 |
@@ -217,7 +217,7 @@ Mỗi quyết định có ảnh hưởng lâu dài ghi 1 dòng: quyết gì, vì
 | D69 | 28/11 | (Sửa bởi D80: gộp vào 1 dòng đầu) Đầu mỗi lượt góp ý và đầu handoff: báo thời gian dự kiến 3 điểm (nhanh nhất / thường / lâu nhất, Multipoint estimating của PMBOK 8), hỏi hết câu cần hỏi ngay, rồi báo "Hỏi xong"; câu mới phát sinh gom vào cuối lượt | PO phải ngóng chờ, không yên tâm làm việc khác; mỗi lượt #139 mất 36–60 phút | Hỏi giữa chừng khi gặp | |
 | D70 | 28/11 | Tạo và merge Pull request bằng `sh tools/ship.sh`: chỉ khi `check.sh` thoát đạt mới đẩy, tạo PR, merge | Sprint 4 merge PR #160 khi `check.sh` báo LỖI: lệnh nối `\| tail -1 &&` không dừng khi lỗi | Đọc kết quả bằng mắt | Có GitHub Actions chạy check (#19) |
 | D71 | 28/11 | Thông báo GitHub "PR đã merge" mà không có việc cần làm: trả lời tối đa 1 dòng (sửa quy tắc "không trả lời riêng") | Hệ thống buộc phải có câu trả lời cho mỗi thông báo: Sprint 4 có 6 lần | Không trả lời | Công cụ cho phép bỏ qua thông báo |
-| D72 | 28/11 | Chat Sprint dùng Opus 5.5 high (thay medium); Sprint 5 quay lại chốt giờ dừng (D49), Sprint 4 là ngoại lệ PO chọn | Retro Sprint 4: kỳ vọng ít lượt PO thử chưa đạt; Sprint 4 chạy tới 4 giờ sáng | Giữ Opus 5.5 medium | Retro Sprint 5: so số lượt PO thử chưa đạt, token |
+| D72 | 28/11 | Chat Sprint dùng Opus 5.5 high (thay medium); Sprint 5 quay lại chốt giờ dừng (D49), Sprint 4 là ngoại lệ PO chọn | Retro Sprint 4: kỳ vọng ít lượt PO thử chưa đạt; Sprint 4 chạy tới 4 giờ sáng | Giữ Opus 5.5 medium | Retro Sprint 5: so số lượt PO thử chưa đạt, token (Retro Sprint 5: chưa kết luận, chờ phép so Opus 5.5 high với medium ở Jira CPB-91) |
 | D73 | 28/11 | Góp ý giao diện, thẩm mỹ: liệt kê ngay từ đầu các cách làm phổ biến (kèm cái được, cái mất) để PO chọn 1 lần trước khi sửa; thay đổi gốc chung thì cho 1 agent phản biện hướng sửa trước khi viết code | #139: độ đục, chờ 150 ms, giữ 400 ms, bản đồ nhỏ chạy liền thành 4 lượt thử riêng | Sửa từng điểm theo góp ý | |
 | D74 | 28/11 | Mạch Agile Prism (và mẫu cho ecosystem): câu chuyện Shop Áo Gió làm trục cuộn trang, chạy theo vòng Sprint (không kể thẳng); mỗi mục có nhãn domain/Task ECO, có cửa "Ôn theo ECO"; màn cuối Enterprise Agility (nhiều Team, portfolio, xMO, DevOps/DORA); Phụ lục chỉ để tra cứu, kiến thức chia về các màn. Khung chi tiết ở #174 (chờ thảo luận); chốt khung trước, rồi #145 rà nội dung theo khung | ATP (Atoha) đã theo ECO, P1 đã học xong; trục câu chuyện bổ sung phần lớp học thiếu. PMBOK 8 tr. 9 Bảng 2-1 cũng ghép 2 trục; ECO đổi thì chỉ đổi nhãn. ACP ECO 2026 tr. 5 nhấn Enterprise Agility, trang có 0 lần. Phụ lục lớn nhất trang (khoảng 96 KB). Rà #145 trước khung thì phải rà 2 lần | ECO làm trục; 2 cửa ngang nhau (tốn công nhất); Enterprise Agility ở Phụ lục | Tài liệu ATP, David có đủ trên Drive (đạt 28/11: chat bên lề #174 xem lại); P1 thi xong |
 | D75 | 28/11 | v0.1 chỉ gắn nhãn ECO (#173), không đổi thứ tự trang; xoay trục theo D74 ở v0.2 | P1 thi cuối tháng 12, không sửa lớn lúc P1 ôn cuối | Xoay trục ngay | P1 thi xong |
@@ -245,7 +245,7 @@ Cách nhóm làm Product theo Scrum. Đây là chỗ duy nhất mô tả quy tr�
 ### Event
 | Event | Khi nào | Làm gì | Ghi ở đâu |
 |---|---|---|---|
-| Sprint | 1 chat, tối đa 3 ngày (D35); quá hạn thì chat đầu tiên trong Project handoff trước (D81) | Đạt 1 Sprint Goal | Issue nhãn `Sprint` |
+| Sprint | 1 hoặc nhiều chat liên tiếp, tối đa 3 ngày (D35); quá hạn thì chat đầu tiên trong Project handoff trước (D81) | Đạt 1 Sprint Goal | Issue nhãn `Sprint` |
 | Refinement | Đầu Sprint, trước Planning | Rà trùng, đã xong, thiếu Acceptance Criteria; Three Amigos cho story sắp vào Sprint | Issue, comment |
 | Sprint Planning | Đầu chat, sau `sh tools/setup.sh` (D34) | Đọc thứ tự Product Backlog PO đã xếp trên Scrum board (Chrome, tới khi có #68); Developers đề xuất Sprint Goal, việc và kế hoạch làm thế nào cho từng việc (D35), phần chờ quyết định chưa chốt tách thành issue riêng (D81), PO chốt; chốt giờ dừng (D49) | Issue Sprint: Sprint Goal, Sprint Backlog (checkbox nối tới issue) |
 | Daily Scrum | Dòng đầu mỗi câu trả lời một lượt feedback (D33) | Developers nói tiến độ tới Sprint Goal, việc tiếp theo, trở ngại | Câu trả lời trong chat, Sprint notes |
