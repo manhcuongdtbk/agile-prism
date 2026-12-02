@@ -53,7 +53,10 @@
   <button type="button" class="nav-tool" id="glBtn" aria-expanded="false" aria-controls="glD">Glossary</button>
   <button type="button" class="nav-tool" id="fgBtn" aria-expanded="false" aria-controls="fgD">Danh mục</button>
   <button type="button" class="nav-tool" id="lgBtn" aria-expanded="false" aria-controls="lgPop">Chú giải</button>
+  <button type="button" class="nav-tool" id="fbBtn" aria-expanded="false" aria-controls="fbD" hidden>Góp ý</button>
 </div></nav>
+<aside class="drawer lgd fbd" id="fbD" hidden aria-label="Góp ý"><div class="dr-h"><div><h2>Góp ý</h2><span class="en">Viết vài chữ; thông số máy và mục đang xem tự gửi kèm</span></div><span style="margin-left:auto"></span><button type="button" class="btn" id="fbClose" aria-label="Đóng"><svg class="bi"><use href="#i-x"/></svg>Đóng</button></div>
+<div class="dr-b fb-b"><textarea id="fbT" rows="6" maxlength="4000" placeholder="Ví dụ: Hình 2.5-1 trên điện thoại chữ bé quá" aria-label="Nội dung góp ý"></textarea><p class="sm muted fb-m" id="fbM"></p><div class="fb-r"><span class="sm" id="fbS" aria-live="polite"></span><button type="button" class="btn fb-go" id="fbGo">Gửi</button></div></div></aside>
 <aside class="drawer lgd" id="lgPop" hidden aria-label="Chú giải"><div class="dr-h"><div><h2>Chú giải</h2><span class="en">Ý nghĩa của biểu tượng, màu và các loại khối trong trang</span></div><span style="margin-left:auto"></span><button type="button" class="btn" id="lgClose" aria-label="Đóng"><svg class="bi"><use href="#i-x"/></svg>Đóng</button></div><div class="dr-b" id="lgB"></div></aside>
 <aside class="drawer" id="glD" hidden aria-label="Glossary">
   <div class="dr-h"><div><h2>Glossary</h2><span class="en">Bảng thuật ngữ, thuật ngữ giữ tiếng Anh, giải thích tiếng Việt</span></div><button type="button" class="btn" id="glClose" aria-label="Đóng"><svg class="bi"><use href="#i-x"/></svg>Đóng</button></div>

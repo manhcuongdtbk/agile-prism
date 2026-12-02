@@ -1221,3 +1221,31 @@ if(document.getElementById('f-srv')){drawSRV();CARETS.push(()=>CARET('f-srv','sr
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!document.querySelector('.drawer:not([hidden])')){e.stopPropagation();close()}},true);
   mk();setTimeout(mk,800);window.FZ={open,close}})();
 PGL.done();
+/* ---------- GÓP Ý (#9 bước 1) ----------
+   Chỉ Development, Staging (Production chưa có nơi lưu riêng tư: bước 2). Gửi chữ kèm thông số máy, mục đang xem tới /api/feedback,
+   Pages Function tạo issue nhãn feedback, inbox. Mở, đóng theo cùng cách Chú giải */
+(function(){const b=document.getElementById('fbBtn'),d=document.getElementById('fbD');if(!b||!d)return;
+  if(location.hostname==='agile-prism.pages.dev')return;b.hidden=false;
+  const T=document.getElementById('fbT'),M=document.getElementById('fbM'),S=document.getElementById('fbS'),G=document.getElementById('fbGo');
+  let ver='';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{ver=v.trim().slice(0,7)}).catch(()=>{});
+  const env=()=>/^dev\./.test(location.hostname)?'Development':/^staging\./.test(location.hostname)?'Staging':location.hostname||'máy cục bộ';
+  const sec=()=>{let best=null;document.querySelectorAll('.card[id^="s"],#vd-shop,#tong-quan').forEach(e=>{if(e.getBoundingClientRect().top<=140)best=e});
+    if(!best)return 'đầu trang';const n=best.querySelector('.card-head .num'),h=best.querySelector('.card-head h3');return best.id==='tong-quan'?'Mục lục':((n?n.textContent.trim()+' ':'')+(h?h.textContent.trim():best.id))};
+  const br=()=>{const u=navigator.userAgentData;if(u&&u.brands){const x=u.brands.find(z=>!/Not|Chromium/.test(z.brand))||u.brands[0];if(x)return x.brand+' '+x.version}const m=navigator.userAgent.match(/(Edg|Firefox|Chrome|Version)\/(\d+)/);return m?(m[1]==='Version'?'Safari':m[1])+' '+m[2]:'không rõ'};
+  const meta=()=>({env:env(),commit:ver||'không rõ',muc:sec(),hash:location.hash||'',man:innerWidth+'×'+innerHeight,matdo:+devicePixelRatio.toFixed(3),
+    chieu:innerWidth>innerHeight?'ngang':'dọc',camung:matchMedia('(pointer:coarse)').matches?'có':'không',trinhduyet:br(),he:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
+  let m0=null;
+  const set=o=>{if(o){m0=meta();M.textContent='Tự kèm: '+[m0.env,'commit '+m0.commit,'mục '+m0.muc,m0.man,'mật độ '+m0.matdo,m0.chieu,'cảm ứng: '+m0.camung,m0.trinhduyet].join(' · ');setTimeout(()=>T.focus({preventScroll:true}),30)}
+    d.hidden=!o;b.setAttribute('aria-expanded',o)};
+  b.onclick=e=>{e.stopPropagation();set(d.hidden)};
+  document.getElementById('fbClose').onclick=e=>{e.stopPropagation();set(false)};
+  document.addEventListener('click',e=>{if(!d.hidden&&e.target.isConnected&&!d.contains(e.target)&&e.target!==b)set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)set(false)});
+  G.onclick=()=>{const t=T.value.trim();if(!t){S.textContent='Chưa có nội dung';T.focus();return}
+    G.disabled=true;S.textContent='Đang gửi…';
+    fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,meta:m0||meta()})})
+      .then(r=>r.json().catch(()=>({})).then(j=>({ok:r.ok,j})))
+      .then(({ok,j})=>{if(ok&&j.number){T.value='';S.textContent='';set(false);(window.TOAST||alert)('Đã gửi góp ý · #'+j.number)}else S.textContent='Chưa gửi được: '+(j.error||'lỗi máy chủ')+'. Chữ vẫn giữ nguyên, thử lại sau'})
+      .catch(()=>{S.textContent='Chưa gửi được: mất mạng. Chữ vẫn giữ nguyên, thử lại sau'})
+      .finally(()=>{G.disabled=false})}})();
+

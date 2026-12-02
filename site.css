@@ -1338,3 +1338,6 @@ main .hit.hlsc{animation:none!important}
 @media (pointer:coarse){.hlsc.hit{scrollbar-width:none}.hlsc.hit::-webkit-scrollbar{display:none}}/* trong Xem cả hình hình không cuộn: tắt mask ngay, không đợi core.js gỡ .sc-x (review #116) */}
 /* nhãn ECO mỗi mục, cửa Ôn theo ECO (#173): dùng lại .pills */
 .eco-tag{margin:-6px 0 14px}.eco-tag .x{font-size:12px;color:var(--ink2);background:var(--soft);border-radius:6px;padding:1px 7px}.eco-door{margin-top:12px}.ecov .tn{font-weight:600;color:var(--ink2)}
+/* Góp ý (#9): dùng lại .drawer.lgd, .btn */
+.fbd{bottom:auto;max-height:calc(100vh - 24px)}.fb-b{display:flex;flex-direction:column;gap:10px;padding:16px 20px}.fb-b textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-sm);resize:vertical;min-height:120px;background:var(--surface);color:var(--ink)}.fb-b textarea:focus{outline:2px solid var(--pri-mid);outline-offset:1px}.fb-m{margin:0;overflow-wrap:anywhere}.fb-r{display:flex;align-items:center;gap:10px}.fb-r .fb-go{margin-left:auto;color:var(--pri-ink);border-color:var(--pri-mid)}.fb-go[disabled]{opacity:.5;cursor:default}
+@media (min-width:761px) and (max-width:860px){nav.top .wrap{gap:4px}nav.top .nav-tool{padding:6px 9px}}
