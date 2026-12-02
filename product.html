@@ -867,14 +867,6 @@
 <td></td>
 </tr>
 <tr>
-<td>D48</td>
-<td>26/11</td>
-<td>Chuyển <code>san-pham.md</code> vào repo (#70), sửa bằng Pull request</td>
-<td>1 nơi, có lịch sử, review được</td>
-<td>Giữ trong Project docs</td>
-<td>Sprint 5 (#171)</td>
-</tr>
-<tr>
 <td>D49</td>
 <td>26/11</td>
 <td>Sustainable pace: mỗi Sprint chốt giờ dừng trong ngày lúc Sprint Planning (Sprint 4 ngoại lệ PO chọn: D72)</td>
@@ -989,7 +981,7 @@
 <tr>
 <td>D63</td>
 <td>27/11</td>
-<td>Trước khi tạo agent (trong chat, review, kiểm) hoặc mở chat mới: Claude gợi ý model và mức thinking, kèm lý do và ước token, để PO chọn. Mọi chỗ nói model ghi "tên model + mức thinking" (ví dụ Opus 5.5 high). Áp cả cho review của D53 (review: sửa bởi D67, mặc định Opus 5.5 high, không hỏi mỗi lần)</td>
+<td>(Sửa bởi D79: Claude đặt mặc định, không hỏi) Trước khi tạo agent (trong chat, review, kiểm) hoặc mở chat mới: Claude gợi ý model và mức thinking, kèm lý do và ước token, để PO chọn. Mọi chỗ nói model ghi "tên model + mức thinking" (ví dụ Opus 5.5 high). Áp cả cho review của D53 (review: sửa bởi D67, mặc định Opus 5.5 high, không hỏi mỗi lần)</td>
 <td>Cùng model khác mức thinking cho kết quả rất khác. Benchmark 27/11 đọc lại chat Sprint 2: Opus 5.5 high ra 65 quyết định, khoảng 390 nghìn token; Sonnet 5.5 (theo phiên, chưa đo được) ra 43, khoảng 158 nghìn</td>
 <td>Claude tự chọn rồi phải chạy lại</td>
 <td>Có benchmark mới, hoặc PO đổi gói</td>
@@ -1113,6 +1105,14 @@
 <td>Chat sau có thể bắt đầu như mới nếu quy tắc chỉ nằm ở comment issue; việc hứa để sau thường làm sai hoặc không làm; chép GitHub vào chat tốn token và làm PO phải đổi qua lại</td>
 <td>Chỉ ghi ở comment issue Sprint</td>
 <td></td>
+</tr>
+<tr>
+<td>D79</td>
+<td>02/12</td>
+<td>Quy tắc làm việc chung của tài khoản (skill <code>lam-viec-voi-ai</code>) là lớp 1 cho mọi product; Way of working chỉ giữ phần riêng Scrum, chỗ trùng trỏ về skill. Model, mức thinking của agent: Claude đặt mặc định, ghi 1 dòng lý do, không hỏi PO (sửa D63 phần "để PO chọn"). Review gốc chung vẫn Opus 5.5 high (D67); kiểm cuối chat theo phép kiểm của skill dùng Opus 5.5 medium (CPB-93). Nơi duyệt giữ D59: Development trước, đạt thì lên Staging</td>
+<td>2 lớp cùng tự nhận là quy tắc chung, va nhau 9 chỗ (CPB-91 bước 0); PO muốn "Claude đặt mặc định, PO chỉ phản đối"</td>
+<td>Giữ Way of working là lớp chung; hỏi model mỗi agent</td>
+<td>Sau phép so Opus high với medium của chat chính (CPB-91)</td>
 </tr>
 </tbody>
 </table>
