@@ -1,11 +1,11 @@
-# DOC: Sinh product.html (bỏ dòng <!--riêng-->) (trang Sản phẩm; D37: chỉ Development, hiện build.sh vẫn chép lên Staging tới khi xong #60) từ san-pham.md (đường dẫn là tham số đầu tiên), cùng khung với design-system.html (hero, thanh trang, mục lục, card). Chạy sau mỗi lần sửa san-pham.md.
+# DOC: Sinh product.html (bỏ dòng <!--riêng-->) (trang Sản phẩm; D37: chỉ Development, hiện build.sh vẫn chép lên Staging tới khi xong #60) từ docs/product.md (#70), cùng khung với design-system.html (hero, thanh trang, mục lục, card). Dùng: python3 tools/mkprod.py [nguồn, mặc định docs/product.md] [đích, mặc định product.html]. Chạy sau mỗi lần sửa docs/product.md; check.sh (prod) báo lỗi nếu quên.
 import sys
 import os as _o;ROOT=_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__)));OUT=_o.path.join(ROOT,"tools",".out");T="file://"+_o.path.join(OUT,"_t.html")
 import re,markdown
-src=open(sys.argv[1] if len(sys.argv)>1 else _o.path.join(ROOT,'..','san-pham.md')).read()
+src=open(sys.argv[1] if len(sys.argv)>1 else _o.path.join(ROOT,'docs','product.md')).read()
 # Bản công khai: bỏ dòng đánh dấu <!--riêng--> (thông tin kinh doanh, nội bộ: D27)
 src='\n'.join(l for l in src.split('\n') if '<!--riêng-->' not in l)
-title=re.search(r'^# (.+)$',src,re.M).group(1);src=re.sub(r'^# .+\n','',src,1)
+title=re.search(r'^# (.+)$',src,re.M).group(1);src=re.sub(r'^# .+\n','',src,count=1)
 body=markdown.markdown(src,extensions=['tables']).replace('<table>','<table class="t">')
 parts=re.split(r'(?=<h2>)',body);intro,secs=parts[0],parts[1:]
 toc='';cards=''
@@ -36,4 +36,4 @@ html=f'''<!DOCTYPE html>
 {cards}</main>
 <script src="core.js"></script><script>PGL.done()</script>
 </body></html>'''
-open(_o.path.join(ROOT,'product.html'),'w').write(html);print(len(html))
+open(sys.argv[2] if len(sys.argv)>2 else _o.path.join(ROOT,'product.html'),'w').write(html);print(len(html))

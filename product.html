@@ -837,7 +837,7 @@
 <tr>
 <td>D44</td>
 <td>26/11</td>
-<td>Quy trình dùng chung mọi product ở Internal docs, trang "Way of working" (mọi Claude Project đọc được); tài liệu handoff trong Project chỉ giữ phần riêng. Skill đặt tiền tố tên product. Thành phần giao diện mới phải dùng lại cái có sẵn</td>
+<td>(Sửa bởi D79: lớp chung là skill, Way of working giữ phần riêng Scrum) Quy trình dùng chung mọi product ở Internal docs, trang "Way of working" (mọi Claude Project đọc được); tài liệu handoff trong Project chỉ giữ phần riêng. Skill đặt tiền tố tên product. Thành phần giao diện mới phải dùng lại cái có sẵn</td>
 <td>Chuẩn bị product ôn PMP; Project docs không đọc chéo được giữa các Project; Sprint 2 lạc quẻ vì tự chế thành phần</td>
 <td>Chép quy trình sang từng Project</td>
 <td>Có công cụ dùng chung tốt hơn Claude Docs</td>
@@ -872,7 +872,7 @@
 <td>Chuyển <code>san-pham.md</code> vào repo (#70), sửa bằng Pull request</td>
 <td>1 nơi, có lịch sử, review được</td>
 <td>Giữ trong Project docs</td>
-<td>Sprint 5 (#171)</td>
+<td>Xong 02/12 (#70): <code>docs/product.md</code>, <code>product.html</code> sinh bằng <code>tools/mkprod.py</code>, <code>check.sh</code> (prod) báo khi quên sinh lại. Dòng đánh dấu riêng không đưa lên repo (D27), chuyển về tài liệu bàn giao trong Project; <code>prod.py</code> báo LỖI nếu dấu riêng xuất hiện trong file này</td>
 </tr>
 <tr>
 <td>D49</td>
@@ -989,7 +989,7 @@
 <tr>
 <td>D63</td>
 <td>27/11</td>
-<td>Trước khi tạo agent (trong chat, review, kiểm) hoặc mở chat mới: Claude gợi ý model và mức thinking, kèm lý do và ước token, để PO chọn. Mọi chỗ nói model ghi "tên model + mức thinking" (ví dụ Opus 5.5 high). Áp cả cho review của D53 (review: sửa bởi D67, mặc định Opus 5.5 high, không hỏi mỗi lần)</td>
+<td>(Sửa bởi D79: Claude đặt mặc định, không hỏi) Trước khi tạo agent (trong chat, review, kiểm) hoặc mở chat mới: Claude gợi ý model và mức thinking, kèm lý do và ước token, để PO chọn. Mọi chỗ nói model ghi "tên model + mức thinking" (ví dụ Opus 5.5 high). Áp cả cho review của D53 (review: sửa bởi D67, mặc định Opus 5.5 high, không hỏi mỗi lần)</td>
 <td>Cùng model khác mức thinking cho kết quả rất khác. Benchmark 27/11 đọc lại chat Sprint 2: Opus 5.5 high ra 65 quyết định, khoảng 390 nghìn token; Sonnet 5.5 (theo phiên, chưa đo được) ra 43, khoảng 158 nghìn</td>
 <td>Claude tự chọn rồi phải chạy lại</td>
 <td>Có benchmark mới, hoặc PO đổi gói</td>
@@ -997,7 +997,7 @@
 <tr>
 <td>D64</td>
 <td>27/11</td>
-<td>Chat bên lề có sửa tài liệu hoặc code: cuối chat có 1 agent kiểm độc lập như handoff (hỏi PO chọn model, mức thinking trước). Mở rộng D60</td>
+<td>(Sửa bởi D79: Claude đặt model, không hỏi) Chat bên lề có sửa tài liệu hoặc code: cuối chat có 1 agent kiểm độc lập như handoff (hỏi PO chọn model, mức thinking trước). Mở rộng D60</td>
 <td>Chat rà soát 27/11 dù chưa bị nén vẫn sót 11 chỗ agent bắt được</td>
 <td>Chỉ kiểm ở handoff Sprint</td>
 <td></td>
@@ -1021,7 +1021,7 @@
 <tr>
 <td>D67</td>
 <td>28/11</td>
-<td>Review gốc chung mặc định Opus 5.5 high, không hỏi PO mỗi lần (sửa D63 cho review); chỉ hỏi khi định dùng model khác</td>
+<td>Review gốc chung mặc định Opus 5.5 high, không hỏi PO mỗi lần (sửa D63 cho review); chỉ hỏi khi định dùng model khác (sửa bởi D79: đổi model thì ghi 1 dòng lý do, không hỏi)</td>
 <td>Benchmark 28/11 trên 2 diff #139: Opus bắt 3 lỗi chặn, Sonnet 5.5 medium bắt 1 (xếp nhẹ hơn) và sót 2; Sonnet chỉ ít token hơn khoảng 25%, nhanh gấp 3–4 lần, có tìm ra 1 lỗi Opus sót (#169)</td>
 <td>Lần 2 trở đi dùng Sonnet (đề xuất Retro, bỏ sau benchmark); Opus và Sonnet song song</td>
 <td>Có thêm số đo, hoặc PO đổi gói</td>
@@ -1114,13 +1114,21 @@
 <td>Chỉ ghi ở comment issue Sprint</td>
 <td></td>
 </tr>
+<tr>
+<td>D79</td>
+<td>02/12</td>
+<td>Quy tắc làm việc chung của tài khoản (skill <code>lam-viec-voi-ai</code>) là lớp 1 cho mọi product; Way of working chỉ giữ phần riêng Scrum, chỗ trùng trỏ về skill. Model, mức thinking của agent: Claude đặt mặc định, ghi 1 dòng lý do, không hỏi PO (sửa D63, D64 phần "để PO chọn"; sửa D44). Review gốc chung vẫn Opus 5.5 high (D67); kiểm cuối chat theo phép kiểm của skill dùng Opus 5.5 medium (đo 02/12: bắt nhiều lỗi thật nhất, ít báo nhầm nhất). Nơi duyệt giữ D59: Development trước, đạt thì lên Staging</td>
+<td>2 lớp cùng tự nhận là quy tắc chung, va nhau 9 chỗ (rà 02/12); PO muốn "Claude đặt mặc định, PO chỉ phản đối"</td>
+<td>Giữ Way of working là lớp chung; hỏi model mỗi agent</td>
+<td>Sau phép so Opus high với medium cho chat chính</td>
+</tr>
 </tbody>
 </table>
 </section>
 <section class="card" id="pd-8">
   <div class="card-head"><span class="num">8</span><h3>Way of working</h3></div>
   
-<p>Cách nhóm làm Product theo Scrum. Đây là chỗ duy nhất mô tả quy trình riêng của Agile Prism (phần dùng chung ở trang Way of working trong Internal docs, D44); Decision log chỉ ghi lý do của từng thay đổi.</p>
+<p>Cách nhóm làm Product theo Scrum. Đây là chỗ duy nhất mô tả quy trình riêng của Agile Prism (phần dùng chung: skill làm việc chung của tài khoản là lớp 1, trang Way of working trong Internal docs giữ phần riêng Scrum, D79); Decision log chỉ ghi lý do của từng thay đổi.</p>
 <div style="overflow-x:auto"><svg viewBox="0 0 1148 80" style="width:100%;min-width:900px;height:auto" role="img" aria-label="Luồng làm việc"><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6e727c"/></marker></defs><rect x="1" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="75.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Feedback</text><text x="75.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">PO, P1</text><path d="M150 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="165" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="239.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Issue</text><text x="239.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">Product Backlog</text><path d="M314 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="329" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="403.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Sprint Planning</text><text x="403.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">issue Sprint</text><path d="M478 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="493" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="567.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Branch + PR</text><text x="567.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">vào dev</text><path d="M642 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="657" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="731.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Development</text><text x="731.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">PO review</text><path d="M806 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="821" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="895.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Staging</text><text x="895.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">P1 dùng</text><path d="M970 40h12" stroke="#6e727c" stroke-width="1.5" marker-end="url(#wa)"/><rect x="985" y="14" width="148" height="52" rx="8" fill="#f9d3e0" stroke="#d6457a" stroke-width="1.5"/><text x="1059.0" y="37" text-anchor="middle" font-size="14" font-weight="600" fill="#2b2d33">Production</text><text x="1059.0" y="55" text-anchor="middle" font-size="12" fill="#4b4f58">khi &quot;release&quot;</text></svg></div>
 
 <p class="eyebrow" style="margin-top:20px">Vai trò</p>
@@ -1212,7 +1220,7 @@
 <td>Handoff</td>
 <td>Sau Sprint Review, Retro và quyết định release của PO (D45); việc đang dở làm xong trước</td>
 <td>Cập nhật tài liệu, process check, đo token, đóng issue Sprint, câu mở đầu chat mới, mục tự kiểm (D56)</td>
-<td>Project docs, Internal docs (Way of working dùng chung, D44)</td>
+<td>Project docs, Internal docs (Way of working phần Scrum, D79)</td>
 </tr>
 </tbody>
 </table>
