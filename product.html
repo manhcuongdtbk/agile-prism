@@ -174,7 +174,7 @@
 <p>Áp cho mọi User Story trước khi phát hành:
 1. <code>sh tools/check.sh</code> ra ĐẠT (luật đạt của từng script ghi ở đầu check.sh; <code>hl.py</code> kiểm quầng tô sáng ở MacBook, S23U dọc, Y700 dọc). Có sửa giao diện: <code>python3 tools/dev.py</code> (ma trận thiết bị: S23U, S25+, Y700 dọc và ngang, MacBook, Windows) mọi dòng <code>[]</code>. Trước khi làm thành phần mới: tìm trong trang và Design system xem đã có chưa (D44).
 2. Đối chiếu ECO 2026, APG 2, PMBOK 8 cho mọi định nghĩa mới bằng tìm trong Project knowledge, ghi số trang (D54).
-3. Ảnh chụp mọi chỗ dùng thành phần đã sửa ở MacBook 1440 và S23U dọc (384×719) đã xem: <code>python3 tools/shot.py SELECTOR…</code> (#123).
+3. Ảnh chụp mọi chỗ dùng thành phần đã sửa ở MacBook 1440 và S23U dọc (384×719) đã xem: <code>python3 tools/shot.py SELECTOR…</code> (#123); ảnh ghép gửi PO trong tin báo cáo để duyệt trên điện thoại trước khi mở Development (D80).
 4. Kiểm theo đường vào: thử đủ các đường người đọc đi tới chỗ đã sửa (cuộn tới, mở từ Danh mục, mở từ Glossary, tải lại trang); PR ghi rõ phần nào trình duyệt giả lập không đo được, cần PO thử máy thật (cải tiến Retro Sprint 3). Thay đổi về tải trang, chuyển trang, chuyển động: thử thêm ở mạng giả chậm (Slow 4G, có giới hạn băng thông) và CPU chậm, quay video và gửi PO kèm hướng dẫn thử (D68).
 5. Quy tắc mới ghi ở đúng 1 nơi; đổi luật dùng chung thì có phép kiểm tự động cho luật đó.
 6. Làm trên nhánh riêng, tạo và merge Pull request bằng <code>sh tools/ship.sh</code> (chỉ merge khi <code>check.sh</code> đạt, D70), Pull request vào <code>dev</code> có "Closes #số" (D26); issue giao diện dùng "Refs #số" và chỉ đóng khi PO xác nhận trên máy thật (D46). Tên Pull request viết được thành 1 dòng CHANGELOG. PR sửa gốc chung hoặc thay đổi lớn có review của 1 agent riêng (Opus 5.5 high, D67) trước khi merge (D53).
@@ -1037,7 +1037,7 @@
 <tr>
 <td>D69</td>
 <td>28/11</td>
-<td>Đầu mỗi lượt góp ý và đầu handoff: báo thời gian dự kiến 3 điểm (nhanh nhất / thường / lâu nhất, Multipoint estimating của PMBOK 8), hỏi hết câu cần hỏi ngay, rồi báo "Hỏi xong"; câu mới phát sinh gom vào cuối lượt</td>
+<td>(Sửa bởi D80: gộp vào 1 dòng đầu) Đầu mỗi lượt góp ý và đầu handoff: báo thời gian dự kiến 3 điểm (nhanh nhất / thường / lâu nhất, Multipoint estimating của PMBOK 8), hỏi hết câu cần hỏi ngay, rồi báo "Hỏi xong"; câu mới phát sinh gom vào cuối lượt</td>
 <td>PO phải ngóng chờ, không yên tâm làm việc khác; mỗi lượt #139 mất 36–60 phút</td>
 <td>Hỏi giữa chừng khi gặp</td>
 <td></td>
@@ -1121,6 +1121,14 @@
 <td>2 lớp cùng tự nhận là quy tắc chung, va nhau 9 chỗ (rà 02/12); PO muốn "Claude đặt mặc định, PO chỉ phản đối"</td>
 <td>Giữ Way of working là lớp chung; hỏi model mỗi agent</td>
 <td>Sau phép so Opus high với medium cho chat chính</td>
+</tr>
+<tr>
+<td>D80</td>
+<td>02/12</td>
+<td>Cắt quy trình: (1) dòng đầu mỗi lượt gộp Daily Scrum (D33), estimate 3 điểm (D69), đánh giá trước khi làm thành 1 dòng, ví dụ <code>#156 · 2/4 · tiếp: skill khởi tạo · trở ngại: chưa có tên · 20/30/45 phút · làm</code>; (2) agent kiểm lúc handoff chỉ chấm quyết định mới và phần đã sửa, Opus 5.5 medium; (3) ảnh <code>shot.py</code> gửi PO trong tin báo cáo (Definition of Done mục 3). Way of working bỏ dòng trùng skill làm việc chung</td>
+<td>PO đọc 1 dòng trên điện thoại; agent kiểm 02/12 tốn khoảng 102 nghìn token và vẫn bắt lỗi chặn; bớt 1 lần mở Development</td>
+<td>Thêm ảnh 390px và 768px (S23U 384px đã gần 390px); cắt Sprint notes, Decision log (đang bắt lỗi: D60)</td>
+<td>Retro Sprint 6</td>
 </tr>
 </tbody>
 </table>
@@ -1289,7 +1297,7 @@
 </tbody>
 </table>
 <p class="eyebrow" style="margin-top:20px">Quy tắc trao đổi</p>
-<p>Theo D24, D36: mỗi câu trả lời gói trong 1 màn hình điện thoại, bảng tối đa 3 cột, mở đầu bằng dòng Daily Scrum (D33); trả lời các câu hỏi trước rồi mới làm việc dài; câu cần quyết hỏi bằng ô chọn có đề xuất (D55); mọi chữ "xong" có bằng chứng, tách đã kiểm và chưa kiểm (D54); kiến thức PMP, ACP ghi tên kỹ thuật kèm nguồn và số trang; WIP 1 issue ở In progress; từ làm việc dùng tiếng Anh (D30); quy ước <code>[ ]</code> đầu tin (D52). Thông báo GitHub "PR đã merge" mà không có việc cần làm thì trả lời tối đa 1 dòng (D71). Đầu mỗi lượt: dự kiến 3 điểm, hỏi hết rồi báo "Hỏi xong" (D69).</p></section>
+<p>Theo D24, D36: mỗi câu trả lời gói trong 1 màn hình điện thoại, bảng tối đa 3 cột, mở đầu bằng 1 dòng gộp Daily Scrum, estimate 3 điểm, đánh giá trước khi làm (D80); trả lời các câu hỏi trước rồi mới làm việc dài; câu cần quyết hỏi bằng ô chọn có đề xuất (D55); mọi chữ "xong" có bằng chứng, tách đã kiểm và chưa kiểm (D54); kiến thức PMP, ACP ghi tên kỹ thuật kèm nguồn và số trang; WIP 1 issue ở In progress; từ làm việc dùng tiếng Anh (D30); quy ước <code>[ ]</code> đầu tin (D52). Thông báo GitHub "PR đã merge" mà không có việc cần làm thì trả lời tối đa 1 dòng (D71). Đầu mỗi lượt: dự kiến 3 điểm, hỏi hết rồi báo "Hỏi xong" (D69).</p></section>
 </main>
 <script src="core.js"></script><script>PGL.done()</script>
 </body></html>
