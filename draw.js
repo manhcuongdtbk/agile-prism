@@ -1243,9 +1243,10 @@ PGL.done();
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)set(false)});
   G.onclick=()=>{const t=T.value.trim();if(!t){S.textContent='Chưa có nội dung';T.focus();return}
     G.disabled=true;S.textContent='Đang gửi…';
+    /* thông số lấy lại lúc bấm Gửi: mở link thẳng tới 1 mục thì trang cần khoảng 2 giây mới cuộn xong, lấy lúc mở drawer có thể ghi sai mục (#9) */
     /* chờ tối đa 20 giây; phiên đăng nhập Access hết hạn thì máy chủ chuyển hướng: báo tải lại trang */
     const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);const keep='. Chữ vẫn giữ nguyên';
-    fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,meta:m0||meta()}),redirect:'manual',signal:ac.signal})
+    fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,meta:meta()}),redirect:'manual',signal:ac.signal})
       .then(r=>r.type==='opaqueredirect'?{ok:false,j:{error:'phiên đăng nhập đã hết, tải lại trang rồi gửi lại'}}:r.json().catch(()=>({})).then(j=>({ok:r.ok,j})))
       .then(({ok,j})=>{if(ok&&j.number){T.value='';S.textContent='';set(false);(window.TOAST||alert)('Đã gửi góp ý · #'+j.number)}else S.textContent='Chưa gửi được: '+(j.error||'lỗi máy chủ')+keep})
       .catch(e=>{S.textContent='Chưa gửi được: '+(e&&e.name==='AbortError'?'quá 20 giây chưa có trả lời':'mất mạng')+keep+', thử lại sau'})

@@ -36,6 +36,10 @@ with sync_playwright() as p:
         pg.click('#fbBtn');pg.wait_for_timeout(150);pg.screenshot(path=_o.path.join(OUT,'shots',f'fb-{w}.png'));pg.keyboard.press('Escape')
         if errs:k('lỗi JS '+str(errs))
         print(w,[x for x in bad if x.startswith(str(w))])
+    c=b.new_context(viewport={'width':384,'height':719},has_touch=True,is_mobile=True);c.add_init_script(INIT);pg=c.new_page();pg.goto(T+'#s2-5');pg.wait_for_timeout(300)
+    pg.click('#fbBtn');pg.fill('#fbT','Thử mở sớm');pg.wait_for_timeout(2500);pg.click('#fbGo');pg.wait_for_timeout(300)
+    sent=pg.evaluate("window.__fb")
+    if not sent or sent[-1]['meta']['muc'][:3]!='2.5':bad.append('384: mở sớm rồi gửi, mục ghi sai: '+str(sent[-1]['meta']['muc'] if sent else None))
     for w in (761,780,820,860):
         pg=b.new_page(viewport={'width':w,'height':800});pg.goto(T);pg.wait_for_timeout(700)
         if pg.evaluate("(()=>{const r=document.getElementById('fbBtn').getBoundingClientRect(),n=document.querySelector('nav.top .wrap').getBoundingClientRect();return r.right>n.right+1||document.documentElement.scrollWidth>innerWidth})()"):bad.append(f'{w}: nút Góp ý lấn ra ngoài thanh trên')
