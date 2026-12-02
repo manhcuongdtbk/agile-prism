@@ -32,7 +32,7 @@
 <tbody>
 <tr>
 <td>Release</td>
-<td>v0.1, đang ở Production: v0.1.3 (28/11). Lần đăng Production tiếp theo: v0.1.4, gộp #175 với #173 (PO 02/12)</td>
+<td>v0.1, đang ở Production: v0.1.4 (02/12, gồm #173, #175)</td>
 </tr>
 <tr>
 <td>Release Goal</td>
@@ -40,7 +40,7 @@
 </tr>
 <tr>
 <td>Hạn</td>
-<td>Trong tuần 23 tới 29/11 (trễ: chưa đạt phần "gửi được góp ý", #9; v0.1.4 sau Sprint 6, hạn 05/12)</td>
+<td>Trong tuần 23 tới 29/11 (trễ; 02/12: P1 gửi được góp ý từ Staging, #9 bước 1)</td>
 </tr>
 <tr>
 <td>Rủi ro lớn nhất</td>
@@ -1137,6 +1137,46 @@
 <td>Sprint 5 kéo 5 ngày vì chat CPB-91 chen giữa; #156 bị tên ecosystem (#184) chặn cả Sprint; bộ kiểm chặn quyền push 2/2 chat 02/12, mỗi lần tốn PO 1 lượt bấm</td>
 <td>Release v0.1.4 ngay (chỉ 1 thay đổi nhỏ, P1 đã có trên Staging); đưa #180 vào Sprint 6 (Sprint đã đầy)</td>
 <td>Retro Sprint 6: đếm lần bị chặn push, Sprint có đúng 3 ngày</td>
+</tr>
+<tr>
+<td>D82</td>
+<td>02/12</td>
+<td>#9 góp ý: Pages Function <code>functions/api/feedback.js</code> tạo issue trong repo riêng tư <code>agile-prism-inbox</code> để triage (Claude đọc inbox, đề xuất trùng / issue mới / hỏi lại, PO duyệt) rồi mới tạo hoặc nối issue việc ở repo công khai. Người gửi lấy từ email đăng nhập Cloudflare Access, chưa lưu bằng Cloudflare D1 (cơ sở dữ liệu của Cloudflare). Token fine-grained chỉ quyền Issues của repo inbox, secret <code>GH_FEEDBACK_TOKEN</code></td>
+<td>Repo công khai không lộ email người gửi; góp ý trùng hay mơ hồ không thành issue rác; Access đã biết người gửi nên không cần cơ sở dữ liệu</td>
+<td>Tạo thẳng issue ở repo công khai (bước 1 đầu tiên, PR #196); lưu bằng D1</td>
+<td>#9 bước 2 lên Production (Turnstile, giới hạn gửi)</td>
+</tr>
+<tr>
+<td>D83</td>
+<td>02/12</td>
+<td>Đặt tên tài nguyên kỹ thuật bằng tiếng Anh: tên gốc (slug) <code>&lt;product&gt;.&lt;nơi dùng&gt;.&lt;việc&gt;</code> nối bằng dấu chấm; secret, biến môi trường <code>GH_&lt;VIỆC&gt;_TOKEN</code>; repo phụ <code>&lt;product&gt;-&lt;mục đích&gt;</code>; item 1Password <code>GitHub · &lt;slug&gt;</code>. Chi tiết ở Way of working (Internal docs), mục "Tự động hoá và quy tắc bền". Đã đổi: <code>GH_ISSUES_TOKEN</code> thành <code>GH_FEEDBACK_TOKEN</code> (PR #202 tới #204); secret Actions của #68 sẽ là <code>GH_BOARD_TOKEN</code></td>
+<td>Tên token cũ chìm trong đoạn văn, không biết token nào dùng ở đâu; chuẩn bị nhiều product trong ecosystem</td>
+<td>Đặt tên tự do mỗi lần; tên tiếng Việt</td>
+<td>Thêm loại tài nguyên mới</td>
+</tr>
+<tr>
+<td>D84</td>
+<td>02/12</td>
+<td>Đánh giá chuyển Cloudflare Pages sang Workers (#205) dời tới sau khi P1 thi (cuối tháng 12), gộp với #9 bước 2</td>
+<td>Cloudflare khuyên dự án mới dùng Workers, nhưng chuyển hạ tầng có thể làm hỏng Staging P1 đang dùng để ôn</td>
+<td>Chuyển ngay trong Sprint 6</td>
+<td>P1 thi xong</td>
+</tr>
+<tr>
+<td>D85</td>
+<td>02/12</td>
+<td>#173 (v0.1.4): 5 mục không có Task ACP ECO (1.5, 1.6, 6.5, 6.6, 6.8) dùng chip xám "Nền tảng chung, không thuộc Task riêng"; Phần 3 không gắn chip; lối "Ôn theo ECO" là 1 dòng dưới Mục lục; nhãn ghi đủ "Task 1", không viết tắt "T1"</td>
+<td>ECO không có Task cho 5 mục này; người mới không hiểu "T" (PO 02/12)</td>
+<td>Viết tắt "T1"</td>
+<td>#174 xoay trục ở v0.2</td>
+</tr>
+<tr>
+<td>D86</td>
+<td>02/12</td>
+<td>Retro Sprint 6: (1, cải tiến chính) trước khi gửi, liệt kê từng câu PO hỏi và đánh dấu đã trả lời; (2) thuật ngữ mới kèm 1 câu nghĩa và hình; (3) PO chưa hiểu nền thì giải thích kèm hình trước, hỏi sau; (4) mọi thứ Claude tự tạo và lỗi tự thấy đưa vào tin báo cáo; (5) việc ngoài Sprint Goal tách issue, làm ở chat bên lề; handoff ngay khi đạt Sprint Goal; (6) tin trả lời ghi giờ của tin PO đang trả lời; (7) PO đánh số ý khi 1 tin có nhiều ý (trách nhiệm chính vẫn ở Claude). Chi tiết: Way of working, <code>claude/ban-giao.md</code>, register Agile Prism</td>
+<td>Sprint 6: PO bắt 4 lỗi (nhắc lưu skill đã lưu, viết tắt T1, tên token chìm trong đoạn, thiếu triage trước khi tạo issue); trả lời bỏ sót câu hỏi; chat Sprint bị nén vì việc phụ phình ra; tin giao chậm gây trả lời trùng</td>
+<td>Giữ nguyên cách trả lời</td>
+<td>Retro Sprint 7: đếm số câu hỏi PO bị bỏ sót (đích 0)</td>
 </tr>
 </tbody>
 </table>
