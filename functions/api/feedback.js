@@ -1,6 +1,6 @@
 // Góp ý (#9 bước 1): nhận góp ý từ trang, tạo issue trong repo riêng tư agile-prism-inbox để triage (PO 02/12), kèm email người gửi từ Cloudflare Access.
 // Chỉ nhận ở đúng 2 host Development, Staging (Cloudflare Access chặn người ngoài ở đó); host khác (Production, URL bản thử khác) trả 404.
-// Triage xong mới tạo hoặc nối issue việc ở repo công khai. Bước 2 mới có Production (Turnstile). Biến môi trường: GH_ISSUES_TOKEN (fine-grained, chỉ quyền Issues của repo inbox).
+// Triage xong mới tạo hoặc nối issue việc ở repo công khai. Bước 2 mới có Production (Turnstile). Biến môi trường: GH_FEEDBACK_TOKEN (token agile-prism.pages.feedback, fine-grained, chỉ quyền Issues của repo inbox; tên cũ GH_ISSUES_TOKEN còn đọc tạm tới khi Cloudflare có tên mới).
 const REPO = 'manhcuongdtbk/agile-prism-inbox';
 const HOSTS = ['dev.agile-prism.pages.dev', 'staging.agile-prism.pages.dev'];
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -23,7 +23,8 @@ export async function onRequestPost({ request, env }) {
   // Chống gửi hộ từ trang khác (cookie Access có thể đi kèm): chỉ nhận cùng nguồn, đúng kiểu JSON
   if (request.headers.get('Origin') !== url.origin) return json({ error: 'sai nguồn gửi' }, 403);
   if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) return json({ error: 'sai kiểu dữ liệu' }, 415);
-  if (!env.GH_ISSUES_TOKEN) return json({ error: 'máy chủ chưa cấu hình' }, 503);
+  const token = env.GH_FEEDBACK_TOKEN || env.GH_ISSUES_TOKEN;
+  if (!token) return json({ error: 'máy chủ chưa cấu hình' }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ error: 'dữ liệu không đọc được' }, 400); }
   if (!body || typeof body !== 'object') return json({ error: 'dữ liệu không đọc được' }, 400);
@@ -44,7 +45,7 @@ export async function onRequestPost({ request, env }) {
   try {
     r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
       method: 'POST',
-      headers: { Authorization: `Bearer ${env.GH_ISSUES_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'agile-prism-feedback', 'Content-Type': 'application/json' },
+      headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'agile-prism-feedback', 'Content-Type': 'application/json' },
       body: JSON.stringify(issue),
     });
   } catch { return json({ error: 'không gọi được GitHub' }, 502); }
