@@ -8,7 +8,7 @@ Nguồn duy nhất cho Vision, Persona, Product Backlog, kế hoạch Release, D
 
 | Mục | Nội dung |
 |---|---|
-| Release | v0.1, đang ở Production: v0.1.3 (28/11). Lần đăng Production tiếp theo: v0.1.4 |
+| Release | v0.1, đang ở Production: v0.1.3 (28/11). Lần đăng Production tiếp theo: v0.1.4, gộp #175 với #173 (PO 02/12) |
 | Release Goal | Người đọc thật đầu tiên (P1) dùng được sản phẩm trên Staging (staging.agile-prism.pages.dev) trong giai đoạn ôn cuối trước kỳ thi cuối tháng 12, và gửi được góp ý. Sau đó tới P3 |
 | Hạn | Trong tuần 23 tới 29/11 (chưa đạt phần "gửi được góp ý": #9) |
 | Rủi ro lớn nhất | Nội dung có thể theo kiến thức cũ (ECO cũ, APG 1, PMBOK 6): Epic #145 đối chiếu toàn bộ với ECO 2026, APG 2, PMBOK 8 trước khi đưa P3 |
@@ -226,6 +226,7 @@ Mỗi quyết định có ảnh hưởng lâu dài ghi 1 dòng: quyết gì, vì
 | D78 | 28/11 | Quy tắc bền (chi tiết ở Way of working, mục "Tự động hoá và quy tắc bền"): quy tắc chốt trong 1 chat ghi ngay vào nơi mọi chat đọc (Way of working, skill); nói làm thì làm ngay trong lượt, không được thì tạo issue ngay; không chép nội dung GitHub vào chat, chỉ đưa link; connector không làm được thì thử trình duyệt trước khi giao việc tay cho PO; chỉ báo xong sau khi kiểm cả phần PO làm tay; báo sớm khi chat dài, trước khi bị nén; "chưa kiểm" chỉ khi thật sự không làm được trong lượt | Chat sau có thể bắt đầu như mới nếu quy tắc chỉ nằm ở comment issue; việc hứa để sau thường làm sai hoặc không làm; chép GitHub vào chat tốn token và làm PO phải đổi qua lại | Chỉ ghi ở comment issue Sprint | |
 | D79 | 02/12 | Quy tắc làm việc chung của tài khoản (skill `lam-viec-voi-ai`) là lớp 1 cho mọi product; Way of working chỉ giữ phần riêng Scrum, chỗ trùng trỏ về skill. Model, mức thinking của agent: Claude đặt mặc định, ghi 1 dòng lý do, không hỏi PO (sửa D63, D64 phần "để PO chọn"; sửa D44). Review gốc chung vẫn Opus 5.5 high (D67); kiểm cuối chat theo phép kiểm của skill dùng Opus 5.5 medium (đo 02/12: bắt nhiều lỗi thật nhất, ít báo nhầm nhất). Nơi duyệt giữ D59: Development trước, đạt thì lên Staging | 2 lớp cùng tự nhận là quy tắc chung, va nhau 9 chỗ (rà 02/12); PO muốn "Claude đặt mặc định, PO chỉ phản đối" | Giữ Way of working là lớp chung; hỏi model mỗi agent | Sau phép so Opus high với medium cho chat chính |
 | D80 | 02/12 | Cắt quy trình: (1) dòng đầu mỗi lượt gộp Daily Scrum (D33), estimate 3 điểm (D69), đánh giá trước khi làm thành 1 dòng, ví dụ `#156 · 2/4 · tiếp: skill khởi tạo · trở ngại: chưa có tên · 20/30/45 phút · làm`; (2) agent kiểm lúc handoff chỉ chấm quyết định mới và phần đã sửa, Opus 5.5 medium; (3) ảnh `shot.py` gửi PO trong tin báo cáo (Definition of Done mục 3). Way of working bỏ dòng trùng skill làm việc chung | PO đọc 1 dòng trên điện thoại; agent kiểm 02/12 tốn khoảng 102 nghìn token và vẫn bắt lỗi chặn; bớt 1 lần mở Development | Thêm ảnh 390px và 768px (S23U 384px đã gần 390px); cắt Sprint notes, Decision log (đang bắt lỗi: D60) | Retro Sprint 6 |
+| D81 | 02/12 | Retro Sprint 5: (1) câu mở đầu chat Sprint ghi sẵn "Cho phép add_repo push manhcuongdtbk/agile-prism" để bộ kiểm chế độ Auto có xác nhận của PO ngay từ tin đầu; (2) Sprint quá 3 ngày (D35) thì chat đầu tiên trong Project, bất kể loại, handoff Sprint trước rồi mới làm việc khác, việc dở dời Sprint sau; (3) Sprint Planning tách phần phụ thuộc quyết định chưa chốt thành issue riêng, Sprint Backlog chỉ nhận phần làm được ngay. Sprint 5 không release: v0.1.4 gộp #175 với #173 | Sprint 5 kéo 5 ngày vì chat CPB-91 chen giữa; #156 bị tên ecosystem (#184) chặn cả Sprint; bộ kiểm chặn quyền push 2/2 chat 02/12, mỗi lần tốn PO 1 lượt bấm | Release v0.1.4 ngay (chỉ 1 thay đổi nhỏ, P1 đã có trên Staging); đưa #180 vào Sprint 6 (Sprint đã đầy) | Retro Sprint 6: đếm lần bị chặn push, Sprint có đúng 3 ngày |
 
 ## 8. Way of working
 
@@ -244,9 +245,9 @@ Cách nhóm làm Product theo Scrum. Đây là chỗ duy nhất mô tả quy tr�
 ### Event
 | Event | Khi nào | Làm gì | Ghi ở đâu |
 |---|---|---|---|
-| Sprint | 1 chat, tối đa 3 ngày (D35) | Đạt 1 Sprint Goal | Issue nhãn `Sprint` |
+| Sprint | 1 chat, tối đa 3 ngày (D35); quá hạn thì chat đầu tiên trong Project handoff trước (D81) | Đạt 1 Sprint Goal | Issue nhãn `Sprint` |
 | Refinement | Đầu Sprint, trước Planning | Rà trùng, đã xong, thiếu Acceptance Criteria; Three Amigos cho story sắp vào Sprint | Issue, comment |
-| Sprint Planning | Đầu chat, sau `sh tools/setup.sh` (D34) | Đọc thứ tự Product Backlog PO đã xếp trên Scrum board (Chrome, tới khi có #68); Developers đề xuất Sprint Goal, việc và kế hoạch làm thế nào cho từng việc (D35), PO chốt; chốt giờ dừng (D49) | Issue Sprint: Sprint Goal, Sprint Backlog (checkbox nối tới issue) |
+| Sprint Planning | Đầu chat, sau `sh tools/setup.sh` (D34) | Đọc thứ tự Product Backlog PO đã xếp trên Scrum board (Chrome, tới khi có #68); Developers đề xuất Sprint Goal, việc và kế hoạch làm thế nào cho từng việc (D35), phần chờ quyết định chưa chốt tách thành issue riêng (D81), PO chốt; chốt giờ dừng (D49) | Issue Sprint: Sprint Goal, Sprint Backlog (checkbox nối tới issue) |
 | Daily Scrum | Dòng đầu mỗi câu trả lời một lượt feedback (D33) | Developers nói tiến độ tới Sprint Goal, việc tiếp theo, trở ngại | Câu trả lời trong chat, Sprint notes |
 | Vòng Review nhỏ | Mỗi lượt feedback trong chat | Sửa, merge vào `dev`, PO xem Development | Pull request, comment issue |
 | Sprint Review | Cuối Sprint, và khi P1 dùng Staging | PO xem kết quả, P1 dùng thật; sắp xếp lại Product Backlog (D35), giữ thứ tự PO đã xếp trên Scrum board | Issue Sprint, mục Kết quả |
