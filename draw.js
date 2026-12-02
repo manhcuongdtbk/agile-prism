@@ -836,6 +836,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   // đếm độ phủ task ở bảng Chung và riêng
   const cv=document.getElementById('crCov');if(cv){const P=new Set([...document.querySelectorAll('.cr3 .tk.p')].map(x=>x.dataset.k)),A=new Set([...document.querySelectorAll('.cr3 .tk.a')].map(x=>x.dataset.k));cv.textContent=`✓ Đủ ${P.size}/26 task của PMP ECO 2026 và ${A.size}/24 task của ACP ECO 2024, mỗi task 1 lần`;if(P.size!==26||A.size!==24)cv.style.color='var(--bad-ink)'}
   const ec=document.getElementById('ecoCov');if(ec){const c=k=>document.querySelectorAll('.ecov .cv.'+k).length;ec.textContent=`${c('ok')} task đủ, ${c('thin')} task mỏng, ${c('no')} task chưa có. Tổng ${c('ok')+c('thin')+c('no')}/24.`;ec.style.color='var(--ink2)'}
+  // nhãn ECO mỗi mục (#173): dữ liệu chỉ ở bảng Độ phủ ACP ECO; đánh số task theo thứ tự trong domain (ACP ECO tr. 7–11)
+  (function(){const tb=document.querySelector('table.ecov');if(!tb)return;const map={};let dom='',n=0;
+    [...tb.rows].slice(1).forEach(tr=>{const d=tr.querySelector('td[rowspan]');if(d){dom=d.textContent.trim();n=0}n++;const tk=tr.querySelector('.tkn');if(!tk)return;
+      tr.id='eco-'+dom.toLowerCase()+'-'+n;const b=document.createElement('b');b.className='tn';b.textContent='T'+n+' ';tk.before(b);
+      tr.querySelectorAll('.pills a[href^="#s"]').forEach(a=>{const id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push([dom+' · T'+n+' '+tk.textContent.trim(),tr.id])})});
+    document.querySelectorAll('.card[id^="s"]').forEach(c=>{const h=c.querySelector(':scope>.card-head');if(!h)return;const w=document.createElement('div');w.className='pills eco-tag';
+      const L=map[c.id];if(L)L.forEach(([l,r])=>{const a=document.createElement('a');a.href='#'+r;a.textContent=l;w.appendChild(a)});else{const x=document.createElement('span');x.className='x';x.textContent='Nền tảng chung, không thuộc Task riêng';w.appendChild(x)}h.after(w)})})();
   // thanh tiến độ
   const bar=document.createElement('div');bar.id='readBar';document.querySelector('nav.top').appendChild(bar);
   let last='';const secs=[...document.querySelectorAll('.card[id^="s"]')];
