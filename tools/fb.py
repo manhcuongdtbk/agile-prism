@@ -16,6 +16,7 @@ with sync_playwright() as p:
         pg.click('#fbBtn');pg.wait_for_timeout(200)
         if not pg.is_visible('#fbD'):k('drawer không mở')
         m=pg.text_content('#fbM')
+        if 'công khai' not in pg.text_content('#fbD'):k('thiếu câu báo góp ý công khai')
         for s in ('mục 2.5','commit','mật độ','cảm ứng'):
             if s not in m:k('thiếu "'+s+'" trong thông số: '+m)
         if pg.evaluate("document.activeElement.id")!='fbT':k('không focus ô nhập')
@@ -35,4 +36,7 @@ with sync_playwright() as p:
         pg.click('#fbBtn');pg.wait_for_timeout(150);pg.screenshot(path=_o.path.join(OUT,'shots',f'fb-{w}.png'));pg.keyboard.press('Escape')
         if errs:k('lỗi JS '+str(errs))
         print(w,[x for x in bad if x.startswith(str(w))])
+    for w in (761,780,820,860):
+        pg=b.new_page(viewport={'width':w,'height':800});pg.goto(T);pg.wait_for_timeout(700)
+        if pg.evaluate("(()=>{const r=document.getElementById('fbBtn').getBoundingClientRect(),n=document.querySelector('nav.top .wrap').getBoundingClientRect();return r.right>n.right+1||document.documentElement.scrollWidth>innerWidth})()"):bad.append(f'{w}: nút Góp ý lấn ra ngoài thanh trên')
     print(bad)
