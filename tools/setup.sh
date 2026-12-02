@@ -8,7 +8,7 @@ git -C "$R" config user.name "Manh Cuong"
 git -C "$R" config user.email "31042644+manhcuongdtbk@users.noreply.github.com"
 git -C "$R" config core.hooksPath tools/hooks   # bỏ dòng đồng tác giả khỏi commit (D06)
 python3 -c "import playwright" 2>/dev/null || pip install -q playwright --break-system-packages
-python3 -c "import markdown" 2>/dev/null || pip install -q markdown --break-system-packages  # mkprod.py, prod.py (#70)
+python3 -c "import markdown" 2>/dev/null || pip install -q markdown==3.11 --break-system-packages  # mkprod.py, prod.py (#70); ghim bản để product.html sinh ra giống nhau mọi máy
 ls ~/.cache/ms-playwright 2>/dev/null | grep -q chromium || playwright install chromium >/dev/null 2>&1
 echo "môi trường xong: $(git -C "$R" rev-parse --abbrev-ref HEAD) $(git -C "$R" rev-parse --short HEAD)"
 sh "$D/check.sh"
