@@ -836,6 +836,13 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');i
   // đếm độ phủ task ở bảng Chung và riêng
   const cv=document.getElementById('crCov');if(cv){const P=new Set([...document.querySelectorAll('.cr3 .tk.p')].map(x=>x.dataset.k)),A=new Set([...document.querySelectorAll('.cr3 .tk.a')].map(x=>x.dataset.k));cv.textContent=`✓ Đủ ${P.size}/26 task của PMP ECO 2026 và ${A.size}/24 task của ACP ECO 2024, mỗi task 1 lần`;if(P.size!==26||A.size!==24)cv.style.color='var(--bad-ink)'}
   const ec=document.getElementById('ecoCov');if(ec){const c=k=>document.querySelectorAll('.ecov .cv.'+k).length;ec.textContent=`${c('ok')} task đủ, ${c('thin')} task mỏng, ${c('no')} task chưa có. Tổng ${c('ok')+c('thin')+c('no')}/24.`;ec.style.color='var(--ink2)'}
+  // nhãn ECO mỗi mục (#173): dữ liệu chỉ ở bảng Độ phủ ACP ECO; đánh số task theo thứ tự trong domain (ACP ECO tr. 7–11)
+  (function(){const tb=document.querySelector('table.ecov');if(!tb)return;const map={};let dom='',n=0;
+    [...tb.rows].slice(1).forEach(tr=>{const d=tr.querySelector('td[rowspan]');if(d){dom=d.textContent.trim();n=0}n++;const tk=tr.querySelector('.tkn');if(!tk)return;
+      tr.id='eco-'+dom.toLowerCase()+'-'+n;const b=document.createElement('b');b.className='tn';b.textContent='Task '+n+' · ';tk.before(b);
+      tr.querySelectorAll('.pills a[href^="#s"]').forEach(a=>{const id=a.getAttribute('href').slice(1);(map[id]=map[id]||[]).push([dom+' · Task '+n+' · '+tk.textContent.trim(),tr.id])})});
+    document.querySelectorAll('.card[id^="s"]').forEach(c=>{const h=c.querySelector(':scope>.card-head');if(!h)return;const w=document.createElement('div');w.className='pills eco-tag';
+      const L=map[c.id];if(L)L.forEach(([l,r])=>{const a=document.createElement('a');a.href='#'+r;a.textContent=l;w.appendChild(a)});else{const x=document.createElement('span');x.className='x';x.textContent='Nền tảng chung, không thuộc Task riêng';w.appendChild(x)}h.after(w)})})();
   // thanh tiến độ
   const bar=document.createElement('div');bar.id='readBar';document.querySelector('nav.top').appendChild(bar);
   let last='';const secs=[...document.querySelectorAll('.card[id^="s"]')];
@@ -1214,3 +1221,33 @@ if(document.getElementById('f-srv')){drawSRV();CARETS.push(()=>CARET('f-srv','sr
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov&&!document.querySelector('.drawer:not([hidden])')){e.stopPropagation();close()}},true);
   mk();setTimeout(mk,800);window.FZ={open,close}})();
 PGL.done();
+/* ---------- GÓP Ý (#9 bước 1) ----------
+   Chỉ Development, Staging (Production chưa có nơi lưu riêng tư: bước 2). Gửi chữ kèm thông số máy, mục đang xem tới /api/feedback,
+   Pages Function tạo issue nhãn feedback, inbox. Mở, đóng theo cùng cách Chú giải */
+(function(){const b=document.getElementById('fbBtn'),d=document.getElementById('fbD');if(!b||!d)return;
+  if(location.hostname==='agile-prism.pages.dev')return;b.hidden=false;
+  const T=document.getElementById('fbT'),M=document.getElementById('fbM'),S=document.getElementById('fbS'),G=document.getElementById('fbGo');
+  let ver='';fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{ver=v.trim().slice(0,7)}).catch(()=>{});
+  const env=()=>/^dev\./.test(location.hostname)?'Development':/^staging\./.test(location.hostname)?'Staging':location.hostname||'máy cục bộ';
+  const sec=()=>{let best=null;document.querySelectorAll('.card[id^="s"],#vd-shop,#tong-quan').forEach(e=>{if(e.getBoundingClientRect().top<=140)best=e});
+    if(!best)return 'đầu trang';const n=best.querySelector('.card-head .num'),h=best.querySelector('.card-head h3');return best.id==='tong-quan'?'Mục lục':((n?n.textContent.trim()+' ':'')+(h?h.textContent.trim():best.id))};
+  const br=()=>{const u=navigator.userAgentData;if(u&&u.brands){const x=u.brands.find(z=>!/Not|Chromium/.test(z.brand))||u.brands[0];if(x)return x.brand+' '+x.version}const m=navigator.userAgent.match(/(Edg|Firefox|Chrome|Version)\/(\d+)/);return m?(m[1]==='Version'?'Safari':m[1])+' '+m[2]:'không rõ'};
+  const meta=()=>({env:env(),commit:ver||'không rõ',muc:sec(),hash:location.hash||'',man:innerWidth+'×'+innerHeight,matdo:+devicePixelRatio.toFixed(3),
+    chieu:innerWidth>innerHeight?'ngang':'dọc',camung:matchMedia('(pointer:coarse)').matches?'có':'không',trinhduyet:br(),he:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||''});
+  let m0=null;
+  const set=o=>{if(o){m0=meta();M.textContent='Tự kèm: '+[m0.env,'commit '+m0.commit,'mục '+m0.muc,m0.man,'mật độ '+m0.matdo,m0.chieu,'cảm ứng: '+m0.camung,m0.trinhduyet].join(' · ');setTimeout(()=>T.focus({preventScroll:true}),30)}
+    d.hidden=!o;b.setAttribute('aria-expanded',o)};
+  b.onclick=e=>{e.stopPropagation();set(d.hidden)};
+  document.getElementById('fbClose').onclick=e=>{e.stopPropagation();set(false)};
+  document.addEventListener('click',e=>{if(!d.hidden&&e.target.isConnected&&!d.contains(e.target)&&e.target!==b)set(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)set(false)});
+  G.onclick=()=>{const t=T.value.trim();if(!t){S.textContent='Chưa có nội dung';T.focus();return}
+    G.disabled=true;S.textContent='Đang gửi…';
+    /* chờ tối đa 20 giây; phiên đăng nhập Access hết hạn thì máy chủ chuyển hướng: báo tải lại trang */
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);const keep='. Chữ vẫn giữ nguyên';
+    fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,meta:m0||meta()}),redirect:'manual',signal:ac.signal})
+      .then(r=>r.type==='opaqueredirect'?{ok:false,j:{error:'phiên đăng nhập đã hết, tải lại trang rồi gửi lại'}}:r.json().catch(()=>({})).then(j=>({ok:r.ok,j})))
+      .then(({ok,j})=>{if(ok&&j.number){T.value='';S.textContent='';set(false);(window.TOAST||alert)('Đã gửi góp ý · #'+j.number)}else S.textContent='Chưa gửi được: '+(j.error||'lỗi máy chủ')+keep})
+      .catch(e=>{S.textContent='Chưa gửi được: '+(e&&e.name==='AbortError'?'quá 20 giây chưa có trả lời':'mất mạng')+keep+', thử lại sau'})
+      .finally(()=>{clearTimeout(to);G.disabled=false})}})();
+

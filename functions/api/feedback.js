@@ -1,0 +1,43 @@
+// Góp ý (#9 bước 1): nhận góp ý từ trang, tạo issue nhãn feedback, inbox trong repo.
+// Chỉ nhận ở đúng 2 host Development, Staging (Cloudflare Access chặn người ngoài ở đó); host khác (Production, URL bản thử khác) trả 404.
+// Bước 2 mới có Production (lưu riêng tư, Turnstile). Biến môi trường: GH_ISSUES_TOKEN (fine-grained, chỉ quyền Issues của repo này).
+const REPO = 'manhcuongdtbk/agile-prism';
+const HOSTS = ['dev.agile-prism.pages.dev', 'staging.agile-prism.pages.dev'];
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' } });
+// Chặn @tên, #số, owner/repo#số tự thành mention, link chéo (repo public, token của chủ repo): chèn ký tự rộng 0 sau @ và #
+const safe = s => String(s ?? '').replace(/([@#])/g, '$1​');
+const cell = v => safe(v).replace(/[|\r\n]+/g, ' ').slice(0, 200);
+
+export async function onRequestPost({ request, env }) {
+  const url = new URL(request.url);
+  if (!HOSTS.includes(url.hostname)) return json({ error: 'chưa mở ở đây' }, 404);
+  // Chống gửi hộ từ trang khác (cookie Access có thể đi kèm): chỉ nhận cùng nguồn, đúng kiểu JSON
+  if (request.headers.get('Origin') !== url.origin) return json({ error: 'sai nguồn gửi' }, 403);
+  if (!(request.headers.get('Content-Type') || '').startsWith('application/json')) return json({ error: 'sai kiểu dữ liệu' }, 415);
+  if (!env.GH_ISSUES_TOKEN) return json({ error: 'máy chủ chưa cấu hình' }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ error: 'dữ liệu không đọc được' }, 400); }
+  if (!body || typeof body !== 'object') return json({ error: 'dữ liệu không đọc được' }, 400);
+  const text = String(body.text || '').trim();
+  if (!text) return json({ error: 'chưa có nội dung' }, 400);
+  if (text.length > 4000) return json({ error: 'dài quá 4000 ký tự' }, 400);
+  const m = body.meta && typeof body.meta === 'object' ? body.meta : {};
+  const rows = [['Môi trường', m.env], ['Commit', m.commit], ['Mục đang xem', m.muc], ['Đường dẫn', m.hash], ['Màn hình (CSS px)', m.man], ['Mật độ', m.matdo], ['Chiều', m.chieu], ['Cảm ứng', m.camung], ['Trình duyệt', m.trinhduyet], ['Hệ điều hành', m.he]];
+  const one = text.replace(/\s+/g, ' ');
+  const issue = {
+    title: 'Góp ý: ' + safe(one.slice(0, 60)) + (one.length > 60 ? '…' : ''),
+    body: safe(text) + '\n\n| Thông số | Giá trị |\n|---|---|\n' + rows.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n') + `\n\n_Gửi từ nút Góp ý (${url.hostname})._`,
+    labels: ['feedback', 'inbox'],
+  };
+  let r;
+  try {
+    r = await fetch(`https://api.github.com/repos/${REPO}/issues`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.GH_ISSUES_TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'agile-prism-feedback', 'Content-Type': 'application/json' },
+      body: JSON.stringify(issue),
+    });
+  } catch { return json({ error: 'không gọi được GitHub' }, 502); }
+  if (!r.ok) return json({ error: 'GitHub trả lỗi ' + r.status }, 502);
+  const j = await r.json().catch(() => ({}));
+  return j.number ? json({ number: j.number }) : json({ error: 'GitHub trả dữ liệu lạ' }, 502);
+}
